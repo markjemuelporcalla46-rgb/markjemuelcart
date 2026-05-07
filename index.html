@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopHub</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-zinc-100 min-h-screen pb-12">
+
+    <!-- Header -->
+    <header class="bg-white border-b sticky top-0 z-10">
+        <div class="max-w-6xl mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <span class="text-3xl">🛒</span>
+                <h1 class="text-2xl font-bold tracking-tight">Tech Shop</h1>
+            </div>
+            
+            <button onclick="document.getElementById('cart-section').scrollIntoView({ behavior: 'smooth' })"
+                    class="flex items-center gap-3 hover:bg-zinc-100 px-4 py-2 rounded-xl transition">
+                <div class="relative">
+                    <span class="text-2xl">🛍️</span>
+                    <span id="cart-count" 
+                          class="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">
+                        0
+                    </span>
+                </div>
+                <div class="text-left">
+                    <div class="font-medium text-sm">Cart</div>
+                    <div id="cart-total-header" class="text-sm font-semibold text-emerald-600">₱0</div>
+                </div>
+            </button>
+        </div>
+    </header>
+
+    <div class="max-w-6xl mx-auto px-6 pt-8 flex gap-8">
+        
+        <!-- Products Section -->
+        <div class="flex-1">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold">Featured Products</h2>
+                <p class="text-zinc-500 mt-1">Choose your favorites</p>
+            </div>
+            
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Cart Sidebar -->
+        <div id="cart-section" class="w-96 bg-white rounded-2xl shadow-sm border border-zinc-200 h-fit sticky top-6">
+            <div class="px-6 py-5 border-b flex items-center justify-between">
+                <h3 class="font-semibold text-lg">Your Cart (<span id="cart-items-count">0</span>)</h3>
+            </div>
+
+            <div id="cart-items" class="p-6 min-h-[300px]">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Total & Actions -->
+            <div class="p-6 border-t">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="font-medium text-lg">Total</span>
+                    <span id="cart-total" class="text-2xl font-bold text-emerald-600">₱0</span>
+                </div>
+                
+                <div class="space-y-3">
+                    <button onclick="clearCart()" 
+                            class="w-full py-3.5 text-red-600 font-medium border border-red-200 hover:bg-red-50 rounded-xl transition">
+                        Clear Cart
+                    </button>
+                    <button onclick="checkout()" 
+                            class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl transition">
+                        Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>
